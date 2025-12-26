@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Venus Birthday Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    #container {
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    #countdown {
+      font-size: 1.8rem;
+    }
+
+    .cake {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <h1 id="title">Countdown to Venus’s Birthday 🎉</h1>
+    <div id="countdown"></div>
+  </div>
+
+  <script>
+    const title = document.getElementById("title");
+    const countdown = document.getElementById("countdown");
+
+    function getNextBirthday() {
+      const now = new Date();
+      let year = now.getFullYear();
+      const birthday = new Date(year, 1, 25); // Feb = 1
+
+      if (now > birthday) {
+        birthday.setFullYear(year + 1);
+      }
+      return birthday;
+    }
+
+    function isBirthdayToday() {
+      const now = new Date();
+      return now.getMonth() === 1 && now.getDate() === 25;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+
+      if (isBirthdayToday()) {
+        title.textContent = "🎂 HAPPY BIRTHDAY VENUS 🎂";
+        countdown.textContent = "";
+        startCakeRain();
+        return;
+      }
+
+      const target = getNextBirthday();
+      const diff = target - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdown.textContent =
+        `${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+    }
+
+    function startCakeRain() {
+      if (window.cakeInterval) return;
+
+      window.cakeInterval = setInterval(() => {
+        const cake = document.createElement("div");
+        cake.className = "cake";
+        cake.textContent = "🍰";
+        cake.style.left = Math.random() * 100 + "vw";
+        cake.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(cake);
+
+        setTimeout(() => cake.remove(), 5000);
+      }, 200);
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
